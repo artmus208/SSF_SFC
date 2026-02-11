@@ -1,0 +1,43 @@
+{
+  "topology": {
+    "nodes": 50,
+    "chain_length_range": [3, 5],
+    "critical_ratio": 0.35
+  },
+  "traffic": {
+    "arrival_rate": 3.5,
+    "holding_time_mean": 25.0,
+    "requests_per_run": 600
+  },
+  "failure": {
+    "model": "node_failures_with_repair",
+    "lambda_scale": [0.5, 1.0, 2.0],
+    "mttr": 1.0
+  },
+  "maintenance": {
+    "scenarios": ["S1_static", "S2_dynamic_maintenance"],
+    "link_removal_fraction": 0.08,
+    "node_removal_fraction": 0.02,
+    "restoration": true
+  },
+  "policies": [
+    "B1_reactive",
+    "B2_full_protection",
+    "B3_ssf",
+    "B4_class_only",
+    "B5_risk_only"
+  ],
+  "sweep": {
+    "K": [0, 5, 10, 15],
+    "p_crit": [0.25, 0.5, 0.75, 1.0]
+  },
+  "seeds": {
+    "count": 30,
+    "start": 202600
+  },
+  "defaults_for_reporting": {
+    "B3_ssf": {"K": 10, "p_crit": 0.75},
+    "B4_class_only": {"K": 0, "p_crit": 0.75},
+    "B5_risk_only": {"K": 10, "p_crit": 0.0}
+  }
+}
